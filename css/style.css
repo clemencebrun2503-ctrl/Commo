@@ -313,3 +313,32 @@ a { color: var(--accent); }
   .filtres.ouvert { transform: none; }
   .fiche { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 55%; }
 }
+
+/* ===== Page News ===== */
+.zone-news { flex: 1; overflow-y: auto; padding: 24px clamp(16px, 4vw, 48px); }
+.entete-news h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.tendances { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
+.tendances b { color: var(--accent); margin-left: 2px; }
+.champ {
+  width: 100%; padding: 7px 10px; margin-bottom: 8px;
+  background: var(--fond); color: var(--texte);
+  border: 1px solid var(--bordure); border-radius: 6px; font: inherit; font-size: 0.88rem;
+}
+.champ:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.liste-news { list-style: none; padding: 0; margin: 16px 0; max-width: 860px; }
+.article { padding: 12px 0; border-bottom: 1px solid var(--bordure); }
+.article.a-risque { border-left: 3px solid var(--tendu); padding-left: 12px; }
+.article .meta { font-size: 0.78rem; color: var(--texte-doux); }
+.article .alerte { color: var(--tendu); font-weight: 600; }
+.article .titre { display: block; color: var(--texte); text-decoration: none; font-weight: 600; font-size: 1rem; margin: 3px 0 6px; }
+.article .titre:hover { color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: 0.72rem; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--bordure); color: var(--texte-doux); }
+.tag.energie { border-color: #f2994a66; color: #f2994a; }
+.tag.agriculture { border-color: #6fcf9766; color: #6fcf97; }
+.tag.lieu { border-color: #c77dff66; color: #c77dff; }
+.vide { color: var(--texte-doux); font-style: italic; padding: 20px 0; }
+.plus { margin: 8px 0 40px; }
+@media (max-width: 800px) {
+  .zone-news { padding: 16px; }
+}

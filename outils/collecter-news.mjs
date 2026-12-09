@@ -53,10 +53,10 @@ const RECHERCHES_GDELT = [
 
 // Les commodités (mêmes identifiants que data/commodites.js)
 const MOTS_COMMODITES = {
-  "petrole-brut": /\b(crude|oil prices?|brent|wti|opec\+?|barrels?|oilfield|pétrole|brut|baril|opep)\b/i,
+  "petrole-brut": /\b(crude|brent|wti|opec\+?|barrels?|oilfield|shale|pétrole|brut|baril|opep)\b|(?<!(palm|soybean|soy|vegetable|olive|cooking|edible) )\boil\b/i,
   "produits-raffines": /\b(diesel|gasoline|petrol|jet fuel|kerosene|refiner(y|ies)|fuel oil|gazole|essence|kérosène|raffinerie)\b/i,
   "gnl": /\b(lng|liquefied natural gas|gnl|gaz naturel liquéfié|méthanier)\b/i,
-  "gaz-naturel": /\b(natural gas|gas prices?|henry hub|ttf|gas storage|pipeline gas|gaz naturel|prix du gaz|stockage de gaz|gazoduc)\b/i,
+  "gaz-naturel": /\b(natural gas|gas|henry hub|ttf|gaz|gazoduc)\b/i,
   "charbon": /\b(coal|charbon)\b/i,
   "ble": /\b(wheat|blé)\b/i,
   "mais": /\b(corn|maize|maïs)\b/i,
@@ -76,7 +76,7 @@ const MOTS_LIEUX = {
   "bosphore": /bosphorus|bosphore|turkish straits|détroits turcs/i,
   "malacca": /malacca/i,
   "cap": /cape of good hope|bonne[- ]espérance/i,
-  "detroits-danois": /danish straits|détroits danois|shadow fleet|flotte fantôme|baltic/i,
+  "detroits-danois": /danish straits|détroits danois|shadow fleet|flotte fantôme|baltic sea|mer baltique|primorsk|ust-luga/i,
   "gibraltar": /gibraltar/i,
   "mississippi": /mississippi/i,
   "mer-noire": /black sea|mer noire|odesa|odessa|novorossiysk|novorossiisk/i,
@@ -180,14 +180,19 @@ for (const source of FLUX_RSS) {
 }
 
 for (const requete of RECHERCHES_GDELT) {
-  try {
-    const articles = await lireGDELT(requete);
-    nouveaux.push(...articles);
-    bilan.push(`GDELT ${requete.slice(0, 40)}… : ${articles.length}`);
-  } catch (e) {
-    bilan.push(`GDELT ${requete.slice(0, 40)}… : ÉCHEC (${e.message})`);
+  // GDELT limite le nombre de demandes : on attend entre chaque, et on réessaie une fois
+  for (let essai = 1; essai <= 2; essai++) {
+    try {
+      const articles = await lireGDELT(requete);
+      nouveaux.push(...articles);
+      bilan.push(`GDELT ${requete.slice(0, 40)}… : ${articles.length}`);
+      break;
+    } catch (e) {
+      if (essai === 2) bilan.push(`GDELT ${requete.slice(0, 40)}… : ÉCHEC (${e.message})`);
+      await pause(20000);
+    }
   }
-  await pause(6000); // GDELT demande d'attendre quelques secondes entre deux demandes
+  await pause(12000);
 }
 
 // On fusionne avec les articles déjà connus, sans doublons, sur 7 jours

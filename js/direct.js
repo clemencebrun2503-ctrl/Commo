@@ -4,6 +4,7 @@
 //   1. La météo des 7 prochains jours sur les zones clés (Open-Meteo)
 //   2. Les catastrophes naturelles en cours (GDACS : cyclones,
 //      inondations, sécheresses, feux)
+//   3. Les news, pour colorer les passages selon l'actualité
 //
 // Les deux services sont gratuits, sans clé, et appelés à chaque
 // ouverture de la page. Ce fichier utilise les outils de js/carte.js
@@ -218,7 +219,24 @@ async function chargerCatastrophes() {
 }
 
 
+// ---------- 3. L'actualité (data/news.json, mis à jour chaque heure par GitHub) ----------
+
+async function chargerNews() {
+  try {
+    const reponse = await fetch("data/news.json?t=" + Date.now());
+    if (!reponse.ok) throw new Error("code " + reponse.status);
+    const donnees = await reponse.json();
+    if (!donnees.mis_a_jour) return;
+    appliquerNews(donnees);
+    const heure = new Date(donnees.mis_a_jour).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    noterEtat(`News : ${donnees.articles.length} articles (mis à jour à ${heure}).`);
+  } catch (erreur) {
+    console.error("News :", erreur);
+  }
+}
+
+
 // ---------- On lance le chargement ----------
 
 etatDirect.textContent = "Chargement des données en direct…";
-chargerMeteo().then(chargerCatastrophes);
+chargerMeteo().then(chargerCatastrophes).then(chargerNews);

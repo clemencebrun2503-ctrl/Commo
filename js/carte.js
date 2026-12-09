@@ -223,32 +223,79 @@ for (const s of SITES) {
 
 // ---------- 3c. Les points de passage (détroits et canaux) ----------
 
-for (const p of PASSAGES) {
-  const couleur = COULEURS_TENSION[p.tension];
-  const icone = L.divIcon({
+// Les news (data/news.json) sont chargées par js/direct.js et rangées ici
+let NEWS = null;
+const ORDRE_TENSION = ["calme", "surveille", "tendu"];
+
+// Le niveau affiché : le plus inquiétant entre le niveau saisi et celui des news
+function tensionEffective(p) {
+  const signal = NEWS && NEWS.signaux[p.id];
+  if (!signal) return p.tension;
+  return ORDRE_TENSION.indexOf(signal.niveau) > ORDRE_TENSION.indexOf(p.tension) ? signal.niveau : p.tension;
+}
+
+// Le bloc « Dans l'actualité » d'une fiche : signal + 5 derniers articles
+function blocNews(id) {
+  if (!NEWS) return "";
+  const signal = NEWS.signaux[id];
+  const articles = NEWS.articles.filter(function (a) { return a.lieux.includes(id); }).slice(0, 5);
+  if (!signal || articles.length === 0) {
+    return `<h4>Dans l'actualité</h4><p class="source">Aucun article ces 7 derniers jours.</p>`;
+  }
+  const liste = articles.map(function (a) {
+    return `<li><a href="${texte(a.url)}" target="_blank" rel="noopener">${texte(a.titre)}</a>
+      <span class="division">· ${texte(a.source)}, ${dateCourte(a.date)}</span></li>`;
+  }).join("");
+  return `<h4>Dans l'actualité (7 jours)</h4>
+    <p class="source">${signal.articles_total} article(s), dont ${signal.articles_risque} parlant d'attaques, de fermetures ou de perturbations.</p>
+    <ul class="liste-commodites">${liste}</ul>
+    <p class="source"><a href="news.html#${id}">Toutes les news sur ce lieu</a></p>`;
+}
+
+function dateCourte(iso) {
+  return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+}
+
+function iconePassage(couleur) {
+  return L.divIcon({
     className: "",
     html: `<div class="marqueur-passage" style="border-color:${couleur}"></div>`,
     iconSize: [14, 14]
   });
-  const point = L.marker([p.lat, p.lng], { icon: icone, zIndexOffset: 1000 });
+}
+
+for (const p of PASSAGES) {
+  const point = L.marker([p.lat, p.lng], { icon: iconePassage(COULEURS_TENSION[p.tension]), zIndexOffset: 1000 });
+  p.marqueur = point; // gardé pour recolorer le point quand les news arrivent
 
   // Le nom reste affiché à côté du point
   point.bindTooltip(p.nom, { permanent: true, direction: "right", offset: [8, 0], className: "nom-passage" });
 
   point.on("click", function () {
+    const tension = tensionEffective(p);
+    const parLesNews = tension !== p.tension ? " <span class=\"source\">(relevé par l'actualité)</span>" : "";
     ouvrirFiche(`
       <div class="type">Point de passage</div>
       <h3>${p.nom}</h3>
-      <span class="etiquette" style="background:${couleur}">${NOMS_TENSION[p.tension]}</span>
+      <span class="etiquette" style="background:${COULEURS_TENSION[tension]}">${NOMS_TENSION[tension]}</span>${parLesNews}
       <p>${p.resume}</p>
       <p><strong>En ce moment :</strong> ${p.situation}</p>
       <h4>Commodités touchées</h4>
       ${listeCommodites(p.commodites)}
+      ${blocNews(p.id)}
       <p class="source">Source : ${p.source}</p>
     `);
   });
 
   ajouterElement("passages", point, p.commodites);
+}
+
+// Appelée par js/direct.js quand les news sont chargées
+function appliquerNews(donnees) {
+  NEWS = donnees;
+  for (const p of PASSAGES) {
+    p.marqueur.setIcon(iconePassage(COULEURS_TENSION[tensionEffective(p)]));
+  }
 }
 
 
@@ -270,7 +317,8 @@ for (const g of POINTS_CHAUDS) {
       <p>${g.description}</p>
       <h4>Commodités touchées</h4>
       ${listeCommodites(g.commodites)}
-      <p class="source">Sources : ${sources}<br>Mis à jour le ${MISE_A_JOUR_GEOPOLITIQUE}</p>
+      ${blocNews(g.id)}
+      <p class="source">Sources : ${sources}<br>Fiche rédigée le ${MISE_A_JOUR_GEOPOLITIQUE}</p>
     `);
   });
 

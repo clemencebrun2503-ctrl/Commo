@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News · Commo</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="logo" href="index.html">Commo</a>
+    <nav class="menu">
+      <a href="index.html">Carte</a>
+      <a href="energie.html">Énergie</a>
+      <a href="agriculture.html">Agriculture</a>
+      <a href="news.html" class="actif">News</a>
+      <span class="desactive" title="Arrive plus tard">Métaux <small>bientôt</small></span>
+    </nav>
+    <button class="bouton-filtres" id="bouton-filtres">Filtres</button>
+  </header>
+
+  <main class="accueil">
+
+    <!-- ===== FILTRES (à gauche) ===== -->
+    <aside class="filtres" id="filtres">
+      <section class="bloc">
+        <h2>Rechercher</h2>
+        <input type="search" id="recherche" class="champ" placeholder="Ex. : OPEP, Brésil, sécheresse…">
+        <label class="couche"><input type="checkbox" id="risque-seulement"> Seulement les alertes (attaques, fermetures…)</label>
+      </section>
+
+      <section class="bloc">
+        <h2>Commodités</h2>
+        <div class="raccourcis">
+          <button class="raccourci actif" data-division="toutes">Toutes</button>
+          <button class="raccourci" data-division="energie">Énergie</button>
+          <button class="raccourci" data-division="agriculture">Agriculture</button>
+        </div>
+        <div id="liste-commodites"></div>
+      </section>
+
+      <section class="bloc">
+        <h2>Lieux</h2>
+        <div class="puces" id="liste-lieux"></div>
+      </section>
+
+      <section class="bloc sources">
+        <h2>Sources</h2>
+        <p>Articles collectés automatiquement toutes les heures : flux RSS gratuits (OilPrice, EIA, Rigzone, gCaptain,
+          Hellenic Shipping News, Brownfield, farmdoc, USDA, Connaissance des Énergies, Terre-net…) et
+          <a href="https://www.gdeltproject.org" target="_blank" rel="noopener">GDELT</a>.
+          On garde 7 jours. Le classement par commodité se fait par mots-clés : il peut se tromper.</p>
+      </section>
+    </aside>
+
+    <!-- ===== LES ARTICLES ===== -->
+    <section class="zone-news">
+      <div class="entete-news">
+        <h1>News</h1>
+        <p class="etat" id="etat-news">Chargement…</p>
+        <div class="tendances" id="tendances"></div>
+      </div>
+      <ol class="liste-news" id="liste-news"></ol>
+      <button class="raccourci plus" id="voir-plus" hidden>Voir plus d'articles</button>
+    </section>
+  </main>
+
+  <script src="data/commodites.js"></script>
+  <script src="data/passages.js"></script>
+  <script src="data/geopolitique.js"></script>
+  <script src="js/news.js?v=1"></script>
+</body>
+</html>

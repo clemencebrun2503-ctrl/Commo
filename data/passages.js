@@ -2,8 +2,11 @@
 // Les points de passage stratégiques (détroits et canaux).
 //
 // Pour chaque point :
+//   - id : un identifiant court, utilisé pour relier les news (outils/collecter-news.mjs)
 //   - nom, lat (latitude), lng (longitude)
-//   - tension : "calme", "surveille" ou "tendu" (donne la couleur)
+//   - tension : "calme", "surveille" ou "tendu" : le niveau de base, saisi à la main.
+//     Sur le site, si l'actualité des 7 derniers jours est plus inquiétante,
+//     c'est le niveau calculé à partir des news qui s'affiche.
 //   - resume : une phrase pour comprendre pourquoi c'est important
 //   - situation : ce qui se passe en ce moment (à mettre à jour à la main)
 //   - commodites : la liste des commodités touchées, avec une explication
@@ -17,6 +20,7 @@
 
 const PASSAGES = [
   {
+    id: "ormuz",
     nom: "Détroit d'Ormuz",
     lat: 26.57, lng: 56.25,
     tension: "tendu",
@@ -31,6 +35,7 @@ const PASSAGES = [
     source: "EIA (volumes) ; Al Jazeera, Lloyd's List, USNI News (situation, déc. 2026)"
   },
   {
+    id: "bab-el-mandeb",
     nom: "Détroit de Bab el-Mandeb",
     lat: 12.6, lng: 43.4,
     tension: "tendu",
@@ -45,6 +50,7 @@ const PASSAGES = [
     source: "EIA (volumes) ; Lloyd's List, Al Jazeera (situation, déc. 2026)"
   },
   {
+    id: "suez",
     nom: "Canal de Suez",
     lat: 30.5, lng: 32.35,
     tension: "surveille",
@@ -60,6 +66,7 @@ const PASSAGES = [
     source: "EIA, Autorité du canal de Suez"
   },
   {
+    id: "panama",
     nom: "Canal de Panama",
     lat: 9.1, lng: -79.7,
     tension: "calme",
@@ -74,6 +81,7 @@ const PASSAGES = [
     source: "Autorité du canal de Panama, EIA"
   },
   {
+    id: "bosphore",
     nom: "Bosphore (détroits turcs)",
     lat: 41.12, lng: 29.07,
     tension: "surveille",
@@ -88,6 +96,7 @@ const PASSAGES = [
     source: "EIA, AMIS"
   },
   {
+    id: "malacca",
     nom: "Détroit de Malacca",
     lat: 2.9, lng: 100.9,
     tension: "calme",
@@ -102,6 +111,7 @@ const PASSAGES = [
     source: "EIA"
   },
   {
+    id: "cap",
     nom: "Cap de Bonne-Espérance",
     lat: -34.8, lng: 19.5,
     tension: "surveille",
@@ -115,6 +125,7 @@ const PASSAGES = [
     source: "Lloyd's List"
   },
   {
+    id: "detroits-danois",
     nom: "Détroits danois",
     lat: 55.6, lng: 12.8,
     tension: "surveille",
@@ -128,6 +139,7 @@ const PASSAGES = [
     source: "EIA"
   },
   {
+    id: "gibraltar",
     nom: "Détroit de Gibraltar",
     lat: 35.95, lng: -5.6,
     tension: "calme",
@@ -141,6 +153,7 @@ const PASSAGES = [
     source: "—"
   },
   {
+    id: "mississippi",
     nom: "Fleuve Mississippi",
     lat: 35.0, lng: -90.1,
     tension: "calme",

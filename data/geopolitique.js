@@ -4,6 +4,7 @@
 // À relire et mettre à jour régulièrement.
 //
 // Pour chaque point :
+//   - id : relie le point aux news qui en parlent (outils/collecter-news.mjs)
 //   - nom, lat, lng, type (guerre, sanctions, attaques...)
 //   - description, commodites
 //   - sources : liste de liens { titre, url }
@@ -13,6 +14,7 @@ const MISE_A_JOUR_GEOPOLITIQUE = "9 décembre 2026";
 
 const POINTS_CHAUDS = [
   {
+    id: "iran",
     nom: "Iran : attaques et péage à Ormuz",
     lat: 27.2, lng: 55.2,
     type: "Conflit",
@@ -28,6 +30,7 @@ const POINTS_CHAUDS = [
     ]
   },
   {
+    id: "bab-el-mandeb",
     nom: "Mer Rouge : menace houthie",
     lat: 15.0, lng: 42.0,
     type: "Attaques de navires",
@@ -44,6 +47,7 @@ const POINTS_CHAUDS = [
     ]
   },
   {
+    id: "mer-noire",
     nom: "Mer Noire : guerre et ports frappés",
     lat: 46.2, lng: 31.5,
     type: "Guerre",
@@ -60,6 +64,7 @@ const POINTS_CHAUDS = [
     ]
   },
   {
+    id: "russie-sanctions",
     nom: "Russie : sanctions et « flotte fantôme »",
     lat: 58.5, lng: 20.0,
     type: "Sanctions",
