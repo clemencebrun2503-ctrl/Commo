@@ -18,7 +18,7 @@ const POINTS_CHAUDS = [
     nom: "Iran : attaques et péage à Ormuz",
     lat: 27.2, lng: 55.2,
     type: "Conflit",
-    description: "Fin 2026, des pétroliers sont attaqués près d'Ormuz et l'Iran impose un système de « péage » aux navires. Le trafic pétrolier a été annoncé en baisse d'environ 40 % fin novembre.",
+    description: "Guerre entre les États-Unis, Israël et l'Iran depuis le 28 février 2026. L'Iran a fermé Ormuz en mars ; les États-Unis bloquent les ports iraniens. Un accord de juin a échoué. Fin 2026, les attaques (mines, missiles, drones) repartent et l'Iran impose une route « à péage » : les passages ont baissé d'environ 40 % en novembre, et le GNL du Qatar est presque à l'arrêt.",
     commodites: [
       { id: "petrole-brut", pourquoi: "Près d'un cinquième du pétrole mondial passe normalement par Ormuz." },
       { id: "gnl", pourquoi: "Tout le GNL du Qatar passe par Ormuz." },
@@ -26,7 +26,8 @@ const POINTS_CHAUDS = [
     ],
     sources: [
       { titre: "Al Jazeera, 24 nov. 2026", url: "https://www.aljazeera.com/news/2026/11/24/hormuz-oil-traffic-is-down-40-percent-are-irans-tanker-attacks-working" },
-      { titre: "USNI News, 4 déc. 2026", url: "https://news.usni.org/2026/12/04/nearly-a-third-of-ships-sailing-through-tehran-tollbooth-arent-linked-to-iran" }
+      { titre: "USNI News, 4 déc. 2026", url: "https://news.usni.org/2026/12/04/nearly-a-third-of-ships-sailing-through-tehran-tollbooth-arent-linked-to-iran" },
+      { titre: "Al Jazeera, 4 déc. 2026", url: "https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next" }
     ]
   },
   {

@@ -25,14 +25,14 @@ const PASSAGES = [
     lat: 26.57, lng: 56.25,
     tension: "tendu",
     resume: "Seule sortie maritime du golfe Persique. Avant la crise, environ 20 millions de barils par jour y passaient, soit près d'un cinquième de la consommation mondiale de pétrole.",
-    situation: "Fin 2026, des attaques de pétroliers et un système de « péage » imposé par l'Iran perturbent fortement le trafic. Le trafic pétrolier a été annoncé en baisse d'environ 40 %.",
+    situation: "Depuis la guerre lancée par les États-Unis et Israël contre l'Iran le 28 février 2026, le détroit est très perturbé : fermeture par l'Iran en mars, blocus américain des ports iraniens, mines et attaques de navires (plus de 150 incidents selon l'OMI début décembre). L'Iran impose aussi une route « à péage » qu'il contrôle. Le trafic avait remonté à l'automne, puis a rechuté en novembre (environ −40 % de passages en trois semaines). Le GNL du Qatar est presque à l'arrêt.",
     commodites: [
       { id: "petrole-brut", pourquoi: "Exportations de l'Arabie saoudite, de l'Irak, des Émirats, du Koweït et de l'Iran." },
       { id: "gnl", pourquoi: "Le Qatar, l'un des premiers exportateurs mondiaux de GNL, n'a pas d'autre sortie." },
       { id: "produits-raffines", pourquoi: "Raffineries géantes du Golfe qui exportent vers l'Asie et l'Europe." },
       { id: "engrais", pourquoi: "Le Golfe exporte beaucoup d'urée et d'ammoniac, fabriqués à partir de gaz." }
     ],
-    source: "EIA (volumes) ; Al Jazeera, Lloyd's List, USNI News (situation, déc. 2026)"
+    source: "EIA (volumes : 20,9 Mb/j au 1er semestre 2025) ; Al Jazeera, USNI News, Lloyd's List (situation, déc. 2026)"
   },
   {
     id: "bab-el-mandeb",
@@ -69,16 +69,16 @@ const PASSAGES = [
     id: "panama",
     nom: "Canal de Panama",
     lat: 9.1, lng: -79.7,
-    tension: "calme",
+    tension: "surveille",
     resume: "Relie l'Atlantique au Pacifique. Il fonctionne avec l'eau douce d'un lac : en cas de sécheresse, le nombre de passages est réduit.",
-    situation: "Pas de restriction majeure connue ici. À surveiller pendant la saison sèche (environ de janvier à avril).",
+    situation: "Novembre 2026 a été le mois de novembre le plus sec jamais mesuré, avec un El Niño qui se renforce. Le tirant d'eau maximal des grandes écluses passe de 50 à 49 pieds le 27 décembre 2026. Le nombre de passages par jour n'est pas réduit pour l'instant, mais la saison sèche (janvier à avril) commence.",
     commodites: [
       { id: "soja", pourquoi: "Soja du golfe du Mexique américain vers la Chine." },
-      { id: "mais", pourquoi: "Maïs américain vers le Japon, la Corée et le Mexique." },
+      { id: "mais", pourquoi: "Maïs américain vers le Japon, la Corée et Taïwan." },
       { id: "gnl", pourquoi: "GNL américain vers l'Asie." },
       { id: "produits-raffines", pourquoi: "Essence et gazole américains vers l'Amérique latine côté Pacifique." }
     ],
-    source: "Autorité du canal de Panama, EIA"
+    source: "Autorité du canal de Panama (avis du 2 déc. 2026), gCaptain, EIA"
   },
   {
     id: "bosphore",
@@ -104,9 +104,9 @@ const PASSAGES = [
     situation: "Trafic normal. Il dépend en partie de ce qui sort d'Ormuz.",
     commodites: [
       { id: "petrole-brut", pourquoi: "Brut du Golfe et d'Afrique vers l'Asie de l'Est." },
-      { id: "gnl", pourquoi: "GNL du Qatar et d'Australie vers la Chine, le Japon, la Corée." },
+      { id: "gnl", pourquoi: "GNL du Qatar vers la Chine, le Japon, la Corée (presque à l'arrêt en 2026)." },
       { id: "huile-de-palme", pourquoi: "La Malaisie et l'Indonésie produisent la grande majorité de l'huile de palme mondiale." },
-      { id: "charbon", pourquoi: "Charbon indonésien et australien vers l'Asie." }
+      { id: "charbon", pourquoi: "Charbon indonésien vers l'Inde." }
     ],
     source: "EIA"
   },
