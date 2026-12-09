@@ -1,0 +1,315 @@
+/* =========================================================
+   Commo : feuille de style
+   Les couleurs sont regroupées ici, en haut, pour les changer
+   facilement partout sur le site.
+   ========================================================= */
+
+:root {
+  --fond: #0f1720;          /* fond général */
+  --fond-panneau: #16212c;  /* fond des panneaux */
+  --bordure: #263443;
+  --texte: #e6edf3;
+  --texte-doux: #93a4b5;
+  --accent: #f2b544;        /* couleur de la marque Commo */
+
+  --calme: #3fb27f;         /* vert */
+  --surveille: #f29d38;     /* orange */
+  --tendu: #e5534b;         /* rouge */
+
+  --meteo: #4aa8ff;         /* bleu */
+  --geopolitique: #c77dff;  /* violet */
+
+  --hauteur-menu: 56px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+/* ===== Menu du haut ===== */
+.topbar {
+  height: var(--hauteur-menu);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 20px;
+  background: var(--fond-panneau);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.menu {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.menu a,
+.menu .desactive {
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.menu a:hover { background: var(--bordure); }
+.menu a.actif { background: var(--bordure); font-weight: 600; }
+
+.menu .desactive {
+  color: var(--texte-doux);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.menu small {
+  font-size: 0.7rem;
+  border: 1px solid var(--texte-doux);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-left: 4px;
+}
+
+/* ===== Page d'accueil : filtres à gauche, carte à droite ===== */
+.accueil {
+  display: flex;
+  height: calc(100vh - var(--hauteur-menu));
+}
+
+.filtres {
+  width: 270px;
+  flex: none;
+  overflow-y: auto;
+  background: var(--fond-panneau);
+  border-right: 1px solid var(--bordure);
+  font-size: 0.88rem;
+}
+
+.zone-carte { flex: 1; position: relative; }
+#carte { position: absolute; inset: 0; background: #0b1118; }
+
+.bloc {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--bordure);
+}
+.bloc h2 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texte-doux);
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+/* Une ligne de case à cocher */
+.couche {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+.couche input { margin: 0; accent-color: var(--accent); }
+.compte { margin-left: auto; color: var(--texte-doux); font-size: 0.78rem; }
+
+/* Petits symboles de légende */
+.symbole { width: 12px; height: 12px; flex: none; display: inline-block; }
+.symbole.point { border-radius: 50%; border: 1px solid rgba(255,255,255,0.7); }
+.symbole.anneau { border-radius: 50%; border: 2px solid var(--surveille); background: rgba(0,0,0,0.4); }
+.symbole.trait { height: 2px; background: var(--texte-doux); }
+.symbole.trait.epais { height: 3px; background: var(--texte); }
+.symbole.trait.fin { height: 1px; }
+.symbole.catastrophe { border-radius: 50%; background: #fff; border: 3px solid var(--tendu); }
+.symbole.meteo { border-radius: 50%; border: 1.5px dashed var(--meteo); }
+.symbole.losange-mini { width: 9px; height: 9px; margin: 0 1.5px; background: var(--geopolitique); transform: rotate(45deg); }
+
+.etat { margin: 8px 0 0; color: var(--texte-doux); font-size: 0.78rem; }
+.etat.erreur { color: var(--tendu); }
+
+/* Filtres de commodités */
+.raccourcis { display: flex; gap: 4px; margin-bottom: 8px; }
+.raccourci, .puce {
+  background: transparent;
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  padding: 3px 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+}
+.raccourci:hover, .puce:hover { border-color: var(--texte-doux); }
+.raccourci.actif { background: var(--accent); color: #111; border-color: var(--accent); }
+.groupe-commodites { margin-top: 6px; }
+.groupe-commodites h3 { font-size: 0.75rem; color: var(--texte-doux); margin: 6px 0 4px; font-weight: 500; }
+.puces { display: flex; flex-wrap: wrap; gap: 4px; }
+.puce.active { background: rgba(242,181,68,0.15); border-color: var(--accent); color: var(--accent); }
+
+.legende { list-style: none; padding: 0; margin: 0; display: flex; gap: 12px; flex-wrap: wrap; }
+.rond { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+.sources p { margin: 0; color: var(--texte-doux); font-size: 0.78rem; }
+
+/* ===== Fiche (s'ouvre par-dessus la carte, à droite) ===== */
+.fiche {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  max-height: calc(100% - 24px);
+  width: 340px;
+  overflow-y: auto;
+  z-index: 1000;
+  background: rgba(22, 33, 44, 0.97);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.fiche[hidden] { display: none; }
+.fermer {
+  position: absolute; top: 8px; right: 10px;
+  background: none; border: none; color: var(--texte-doux);
+  font-size: 1.5rem; cursor: pointer; line-height: 1;
+}
+.fermer:hover { color: var(--texte); }
+
+.fiche .type {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texte-doux);
+  display: flex; align-items: center; gap: 6px;
+}
+.fiche h3 { margin: 4px 0 8px; font-size: 1.15rem; padding-right: 20px; }
+.fiche p { margin: 8px 0; font-size: 0.9rem; }
+.fiche h4 {
+  margin: 16px 0 6px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texte-doux);
+}
+.etiquette {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #111;
+}
+.liste-commodites { list-style: none; padding: 0; margin: 0; }
+.liste-commodites li { padding: 6px 0; border-bottom: 1px dashed var(--bordure); font-size: 0.88rem; }
+.liste-commodites a { text-decoration: none; font-weight: 600; }
+.liste-commodites .division { color: var(--texte-doux); font-size: 0.78rem; }
+.source { font-size: 0.76rem !important; color: var(--texte-doux); }
+
+/* Tableau météo de la fiche */
+.tableau-meteo { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.tableau-meteo th, .tableau-meteo td { padding: 3px 2px; text-align: right; border-bottom: 1px solid var(--bordure); }
+.tableau-meteo th:first-child, .tableau-meteo td:first-child { text-align: left; }
+.tableau-meteo th { color: var(--texte-doux); font-weight: 500; }
+.alerte-liste { margin: 6px 0; padding-left: 18px; color: var(--surveille); font-size: 0.88rem; }
+
+/* ===== Éléments dessinés sur la carte ===== */
+.marqueur-passage {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 3px solid; background: rgba(11,17,24,0.85);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.5);
+}
+.losange {
+  width: 11px; height: 11px;
+  background: var(--geopolitique);
+  border: 1.5px solid #fff;
+  transform: rotate(45deg);
+}
+.marqueur-catastrophe {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 3px solid; background: #fff;
+  animation: pulsation 2s infinite;
+}
+@keyframes pulsation {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
+  100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+}
+@media (prefers-reduced-motion: reduce) { .marqueur-catastrophe { animation: none; } }
+
+/* Les noms des passages, visibles seulement quand on zoome */
+.nom-passage {
+  background: none !important; border: none !important; box-shadow: none !important;
+  color: #e6edf3 !important; font-size: 11px; font-weight: 600;
+  text-shadow: 0 0 3px #000, 0 0 3px #000;
+  padding: 0 !important;
+}
+.nom-passage::before { display: none; }
+.zoom-faible .nom-passage { display: none; }
+
+.leaflet-tooltip {
+  background: var(--fond-panneau);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  font-size: 12px;
+}
+.leaflet-tooltip-top::before { border-top-color: var(--bordure); }
+.leaflet-container { font-family: inherit; }
+.leaflet-control-attribution { background: rgba(15,23,32,0.8) !important; color: var(--texte-doux) !important; }
+.leaflet-control-attribution a { color: var(--texte-doux) !important; }
+
+.bouton-filtres { display: none; }
+
+/* ===== Pages Énergie / Agriculture ===== */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+.page h1 { margin-top: 0; }
+.page .intro { font-size: 1rem; color: var(--texte-doux); }
+.avertissement { font-size: 0.85rem; color: var(--accent); }
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.carte-produit {
+  background: var(--fond-panneau);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 16px;
+}
+.carte-produit:target { border-color: var(--accent); }
+.carte-produit h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.carte-produit p { margin: 0; color: var(--texte-doux); font-size: 0.9rem; }
+.bientot { color: var(--accent); font-size: 0.8rem; margin-top: 10px !important; }
+
+/* ===== Petit écran (téléphone) ===== */
+@media (max-width: 800px) {
+  .topbar { gap: 10px; padding: 0 10px; }
+  .menu a, .menu .desactive { padding: 6px 6px; }
+  .menu .desactive { display: none; }
+  .bouton-filtres {
+    display: block; margin-left: auto;
+    background: var(--accent); color: #111; border: none; border-radius: 6px;
+    padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .filtres {
+    position: absolute; z-index: 1100; top: var(--hauteur-menu); bottom: 0; left: 0;
+    width: 85%; max-width: 320px; transform: translateX(-100%); transition: transform 0.2s;
+  }
+  .filtres.ouvert { transform: none; }
+  .fiche { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 55%; }
+}

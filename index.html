@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commo : la carte des commodités</title>
+  <meta name="description" content="Commo, un projet étudiant pour comprendre les marchés des commodités : énergie et agriculture.">
+
+  <!-- Leaflet : la bibliothèque gratuite qui dessine la carte -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- Notre style à nous -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== MENU DU HAUT ===== -->
+  <header class="topbar">
+    <a class="logo" href="index.html">Commo</a>
+    <nav class="menu">
+      <a href="index.html" class="actif">Carte</a>
+      <a href="energie.html">Énergie</a>
+      <a href="agriculture.html">Agriculture</a>
+      <span class="desactive" title="Arrive plus tard">Métaux <small>bientôt</small></span>
+    </nav>
+    <button class="bouton-filtres" id="bouton-filtres">Filtres</button>
+  </header>
+
+  <main class="accueil">
+
+    <!-- ===== FILTRES (à gauche) ===== -->
+    <aside class="filtres" id="filtres">
+
+      <section class="bloc">
+        <h2>Passages et routes</h2>
+        <label class="couche"><input type="checkbox" data-couche="passages" checked>
+          <span class="symbole anneau"></span> Détroits et canaux <span class="compte" id="compte-passages"></span></label>
+        <label class="couche"><input type="checkbox" data-couche="routes-principales" checked>
+          <span class="symbole trait epais"></span> Routes principales <span class="compte" id="compte-routes-principales"></span></label>
+        <label class="couche"><input type="checkbox" data-couche="routes-secondaires" checked>
+          <span class="symbole trait fin"></span> Routes secondaires <span class="compte" id="compte-routes-secondaires"></span></label>
+      </section>
+
+      <section class="bloc">
+        <h2>Sites</h2>
+        <!-- Rempli automatiquement à partir de TYPES_SITES (data/sites.js) -->
+        <div id="liste-types-sites"></div>
+      </section>
+
+      <section class="bloc">
+        <h2>Alertes</h2>
+        <label class="couche"><input type="checkbox" data-couche="catastrophes" checked>
+          <span class="symbole catastrophe"></span> Catastrophes en cours <span class="compte" id="compte-catastrophes"></span></label>
+        <label class="couche"><input type="checkbox" data-couche="meteo" checked>
+          <span class="symbole meteo"></span> Météo des zones clés <span class="compte" id="compte-meteo"></span></label>
+        <label class="couche"><input type="checkbox" data-couche="geopolitique" checked>
+          <span class="symbole losange-mini"></span> Points chauds <span class="compte" id="compte-geopolitique"></span></label>
+        <p class="etat" id="etat-direct">Chargement des données en direct…</p>
+      </section>
+
+      <section class="bloc">
+        <h2>Commodités</h2>
+        <div class="raccourcis">
+          <button class="raccourci actif" data-division="toutes">Toutes</button>
+          <button class="raccourci" data-division="energie">Énergie</button>
+          <button class="raccourci" data-division="agriculture">Agriculture</button>
+        </div>
+        <!-- Rempli automatiquement à partir de COMMODITES (data/commodites.js) -->
+        <div id="liste-commodites"></div>
+      </section>
+
+      <section class="bloc">
+        <h2>Tension aux passages</h2>
+        <ul class="legende">
+          <li><span class="rond" style="background: var(--calme)"></span> Calme</li>
+          <li><span class="rond" style="background: var(--surveille)"></span> À surveiller</li>
+          <li><span class="rond" style="background: var(--tendu)"></span> Tendu</li>
+        </ul>
+      </section>
+
+      <section class="bloc sources">
+        <h2>Sources</h2>
+        <p>Météo : <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (prévisions 7 jours, en direct).
+          Catastrophes : <a href="https://www.gdacs.org" target="_blank" rel="noopener">GDACS</a> (ONU et Commission européenne, en direct).
+          Routes : réseau maritime Eurostat via searoute.
+          Sites et passages : EIA, USDA, autorités portuaires.
+          Points chauds : presse, mis à jour à la main.</p>
+      </section>
+    </aside>
+
+    <!-- ===== LA CARTE ===== -->
+    <div class="zone-carte">
+      <div id="carte"></div>
+
+      <!-- La fiche qui s'ouvre quand on clique sur un élément -->
+      <aside class="fiche" id="fiche" hidden>
+        <button class="fermer" id="fermer-fiche" aria-label="Fermer">×</button>
+        <div id="contenu-fiche"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Leaflet (JavaScript) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Nos données (de simples fichiers, faciles à modifier) -->
+  <script src="data/commodites.js"></script>
+  <script src="data/passages.js"></script>
+  <script src="data/routes.js"></script>
+  <script src="data/sites.js"></script>
+  <script src="data/zones-meteo.js"></script>
+  <script src="data/geopolitique.js"></script>
+
+  <!-- Le code -->
+  <script src="js/carte.js"></script>
+  <script src="js/direct.js"></script>
+</body>
+</html>
