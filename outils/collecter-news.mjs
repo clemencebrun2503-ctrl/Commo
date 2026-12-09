@@ -45,7 +45,6 @@ const FLUX_RSS = [
   { nom: "Al Jazeera (économie)", type: "presse", url: "https://www.aljazeera.com/xml/rss/all.xml" },
   { nom: "Le Monde (économie)", type: "presse", url: "https://www.lemonde.fr/economie/rss_full.xml" },
   { nom: "Les Échos (matières premières)", type: "presse", url: "https://services.lesechos.fr/rss/les-echos-finance-marches.xml" },
-  { nom: "Les Échos (industrie et énergie)", type: "presse", url: "https://services.lesechos.fr/rss/les-echos-industrie-services.xml" },
   { nom: "Bloomberg (marchés)", type: "presse", url: "https://feeds.bloomberg.com/markets/news.rss" },
   { nom: "Wall Street Journal (marchés)", type: "presse", url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml" },
   { nom: "The Guardian (matières premières)", type: "presse", url: "https://www.theguardian.com/business/commodities/rss" },
@@ -92,7 +91,8 @@ function mediaFiable(domaine) {
 }
 
 // Recherches GDELT, directement limitées aux grands médias (agences et presse économique).
-// GDELT limite le nombre de demandes, donc on en fait peu.
+// GDELT limite le nombre de demandes, et refuse souvent celles de GitHub (code 429) :
+// c'est un bonus, quand ça passe. Les flux RSS ci-dessus font l'essentiel.
 const DOMAINES_GDELT = "(domainis:reuters.com OR domainis:apnews.com OR domainis:bloomberg.com OR domainis:spglobal.com"
   + " OR domainis:argusmedia.com OR domainis:ft.com OR domainis:wsj.com OR domainis:lloydslist.com OR domainis:france24.com)";
 const RECHERCHES_GDELT = [
