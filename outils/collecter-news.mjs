@@ -38,8 +38,6 @@ const FLUX_RSS = [
   { nom: "EIA", type: "officiel", url: "https://www.eia.gov/rss/todayinenergy.xml" },
   { nom: "EIA (communiqués)", type: "officiel", url: "https://www.eia.gov/rss/press_rss.xml" },
   { nom: "USDA", type: "officiel", url: "https://www.usda.gov/rss/latest-releases.xml" },
-  { nom: "FAO", type: "officiel", url: "https://www.fao.org/newsroom/rss/en" },
-  { nom: "AIE (IEA)", type: "officiel", url: "https://www.iea.org/api/rss/news" },
   { nom: "Commission européenne (agriculture)", type: "officiel", url: "https://agriculture.ec.europa.eu/node/2/rss_en" },
   // Grande presse
   { nom: "Financial Times (matières premières)", type: "presse", url: "https://www.ft.com/commodities?format=rss" },
@@ -47,6 +45,15 @@ const FLUX_RSS = [
   { nom: "Al Jazeera (économie)", type: "presse", url: "https://www.aljazeera.com/xml/rss/all.xml" },
   { nom: "Le Monde (économie)", type: "presse", url: "https://www.lemonde.fr/economie/rss_full.xml" },
   { nom: "Les Échos (matières premières)", type: "presse", url: "https://services.lesechos.fr/rss/les-echos-finance-marches.xml" },
+  { nom: "Les Échos (industrie et énergie)", type: "presse", url: "https://services.lesechos.fr/rss/les-echos-industrie-services.xml" },
+  { nom: "Bloomberg (marchés)", type: "presse", url: "https://feeds.bloomberg.com/markets/news.rss" },
+  { nom: "Wall Street Journal (marchés)", type: "presse", url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml" },
+  { nom: "The Guardian (matières premières)", type: "presse", url: "https://www.theguardian.com/business/commodities/rss" },
+  { nom: "The Guardian (pétrole)", type: "presse", url: "https://www.theguardian.com/business/oil/rss" },
+  { nom: "New York Times (énergie)", type: "presse", url: "https://rss.nytimes.com/services/xml/rss/nyt/EnergyEnvironment.xml" },
+  { nom: "CNBC (énergie)", type: "presse", url: "https://www.cnbc.com/id/19836768/device/rss/rss.html" },
+  { nom: "Deutsche Welle (économie)", type: "presse", url: "https://rss.dw.com/rdf/rss-en-bus" },
+  { nom: "France 24 (éco)", type: "presse", url: "https://www.france24.com/fr/%C3%A9co-tech/rss" },
   // Références spécialisées
   { nom: "farmdoc daily (Univ. de l'Illinois)", type: "specialise", url: "https://farmdocdaily.illinois.edu/feed" },
   { nom: "gCaptain", type: "specialise", url: "https://gcaptain.com/feed/" }
@@ -84,13 +91,14 @@ function mediaFiable(domaine) {
   return null;
 }
 
-// Recherches GDELT (anglais et français, dernières 48 heures)
+// Recherches GDELT, directement limitées aux grands médias (agences et presse économique).
+// GDELT limite le nombre de demandes, donc on en fait peu.
+const DOMAINES_GDELT = "(domainis:reuters.com OR domainis:apnews.com OR domainis:bloomberg.com OR domainis:spglobal.com"
+  + " OR domainis:argusmedia.com OR domainis:ft.com OR domainis:wsj.com OR domainis:lloydslist.com OR domainis:france24.com)";
 const RECHERCHES_GDELT = [
-  '(oil OR crude OR OPEC OR "natural gas" OR LNG OR refinery OR "coal prices")',
-  '(wheat OR corn OR soybean OR "palm oil" OR "sugar prices" OR "coffee prices" OR fertilizer OR "grain exports")',
-  '("Strait of Hormuz" OR "Red Sea" OR "Suez Canal" OR "Panama Canal" OR Bosphorus OR "Black Sea" OR "Strait of Malacca" OR "Bab el-Mandeb")',
-  '(pétrole OR "gaz naturel" OR GNL OR OPEP OR raffinerie OR charbon)',
-  '(blé OR maïs OR soja OR "huile de palme" OR engrais OR récolte OR céréales)'
+  '(oil OR crude OR OPEC OR "natural gas" OR LNG OR refinery OR coal) ' + DOMAINES_GDELT,
+  '(wheat OR corn OR soybean OR "palm oil" OR sugar OR coffee OR fertilizer OR grain) ' + DOMAINES_GDELT,
+  '(Hormuz OR "Red Sea" OR Suez OR "Panama Canal" OR Bosphorus OR "Black Sea" OR Malacca OR tanker) ' + DOMAINES_GDELT
 ];
 
 
@@ -193,7 +201,7 @@ async function lireRSS(source) {
 // Interroge GDELT (gratuit, sans clé)
 async function lireGDELT(requete) {
   const url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" +
-    encodeURIComponent(requete + " (sourcelang:english OR sourcelang:french)") +
+    encodeURIComponent(requete) +
     "&mode=ArtList&format=json&timespan=3d&maxrecords=250&sort=DateDesc";
   const texte = await lire(url);
   const donnees = JSON.parse(texte);
@@ -202,8 +210,8 @@ async function lireGDELT(requete) {
     const iso = d.length >= 15 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}T${d.slice(9, 11)}:${d.slice(11, 13)}:00Z` : new Date().toISOString();
     const fiable = mediaFiable(a.domain);
     // les autres sites partent dans la pile des « rumeurs » possibles
-    return { titre: nettoyer(a.title), resume: "", url: a.url, source: fiable || a.domain, type: fiable ? "presse" : "secondaire", date: iso };
-  });
+    return { titre: nettoyer(a.title), resume: "", url: a.url, source: fiable, type: "presse", date: iso };
+  }).filter((a) => a.source); // sécurité : uniquement les médias de la liste
 }
 
 // Ajoute les commodités, les lieux et le drapeau « risque » à un article
@@ -263,7 +271,7 @@ for (const requete of RECHERCHES_GDELT) {
       await pause(20000);
     }
   }
-  await pause(12000);
+  await pause(15000);
 }
 
 // On fusionne avec les articles déjà connus, sans doublons, sur 7 jours
@@ -326,6 +334,7 @@ for (const a of secondaires) {
 
 const rumeurs = groupes
   .filter((g) => new Set(g.articles.map(site)).size >= 2)
+  .filter((g) => g.articles.some((a) => a.commodites.length > 0))
   .map((g) => {
     const confirmation = articles.find((f) => memeHistoire(g.mots, motsCles(f.titre)));
     const premier = g.articles[g.articles.length - 1];
