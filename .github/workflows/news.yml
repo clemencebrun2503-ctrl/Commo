@@ -1,0 +1,31 @@
+# Collecte les news toutes les heures et met à jour data/news.json
+name: Mise à jour des news
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # toutes les heures, à la 17e minute
+  workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collecter les news
+        run: node outils/collecter-news.mjs
+      - name: Enregistrer s'il y a du nouveau
+        run: |
+          git config user.name "commo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git diff --cached --quiet || (git commit -m "News : mise à jour automatique" && git push)
