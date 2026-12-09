@@ -7,6 +7,9 @@
 // =========================================================
 
 let ARTICLES = [];
+let RUMEURS = [];
+let vue = "fiables";   // "fiables" ou "rumeurs"
+const NOMS_TYPES = { officiel: "Officiel", presse: "Presse", specialise: "Spécialisé" };
 const choix = { commodites: new Set(), lieu: null, recherche: "", risque: false };
 let nombreAffiche = 60;
 
@@ -38,28 +41,58 @@ function correspond(a) {
   if (choix.risque && !a.risque) return false;
   if (choix.lieu && !a.lieux.includes(choix.lieu)) return false;
   if (choix.commodites.size > 0 && !a.commodites.some(function (id) { return choix.commodites.has(id); })) return false;
-  if (choix.recherche && !(a.titre + " " + a.source).toLowerCase().includes(choix.recherche)) return false;
+  const sources = a.sources ? a.sources.map(function (x) { return x.source; }).join(" ") : a.source;
+  if (choix.recherche && !(a.titre + " " + sources).toLowerCase().includes(choix.recherche)) return false;
   return true;
 }
 
-function afficher() {
-  const liste = ARTICLES.filter(correspond);
-  const html = liste.slice(0, nombreAffiche).map(function (a) {
-    const etiquettes = a.commodites.map(function (id) {
-      const c = COMMODITES[id];
-      return c ? `<span class="tag ${c.division}">${c.nom.replace(/ \(.*\)/, "")}</span>` : "";
-    }).join("") + a.lieux.map(function (id) {
-      return NOMS_LIEUX[id] ? `<span class="tag lieu">${texte(NOMS_LIEUX[id])}</span>` : "";
-    }).join("");
-    return `<li class="article${a.risque ? " a-risque" : ""}">
-      <div class="meta">${texte(a.source)} · ${quand(a.date)}${a.risque ? ' · <span class="alerte">alerte</span>' : ""}</div>
-      <a class="titre" href="${texte(a.url)}" target="_blank" rel="noopener">${texte(a.titre)}</a>
-      <div class="tags">${etiquettes}</div>
-    </li>`;
+function etiquettes(a) {
+  return a.commodites.map(function (id) {
+    const c = COMMODITES[id];
+    return c ? `<span class="tag ${c.division}">${c.nom.replace(/ \(.*\)/, "")}</span>` : "";
+  }).join("") + a.lieux.map(function (id) {
+    return NOMS_LIEUX[id] ? `<span class="tag lieu">${texte(NOMS_LIEUX[id])}</span>` : "";
   }).join("");
+}
+
+function htmlArticle(a) {
+  const type = NOMS_TYPES[a.type] ? `<span class="type-source ${a.type}">${NOMS_TYPES[a.type]}</span> ` : "";
+  return `<li class="article${a.risque ? " a-risque" : ""}">
+    <div class="meta">${type}${texte(a.source)} · ${quand(a.date)}${a.risque ? ' · <span class="alerte">alerte</span>' : ""}</div>
+    <a class="titre" href="${texte(a.url)}" target="_blank" rel="noopener">${texte(a.titre)}</a>
+    <div class="tags">${etiquettes(a)}</div>
+  </li>`;
+}
+
+function htmlRumeur(r) {
+  const sources = r.sources.map(function (s) {
+    return `<a href="${texte(s.url)}" target="_blank" rel="noopener">${texte(s.source)}</a>`;
+  }).join(", ");
+  const confirmation = r.confirme_par
+    ? `<div class="confirme">Confirmée par <a href="${texte(r.confirme_par.url)}" target="_blank" rel="noopener">${texte(r.confirme_par.source)}</a></div>`
+    : `<div class="non-confirme">Non confirmée par une source fiable</div>`;
+  return `<li class="article rumeur">
+    <div class="meta">${r.sources.length} sites · ${quand(r.date)}</div>
+    <div class="titre">${texte(r.titre)}</div>
+    <div class="meta">Sources : ${sources}</div>
+    ${confirmation}
+    <div class="tags">${etiquettes(r)}</div>
+  </li>`;
+}
+
+function afficher() {
+  const enRumeurs = vue === "rumeurs";
+  const liste = (enRumeurs ? RUMEURS : ARTICLES).filter(correspond);
+  const html = liste.slice(0, nombreAffiche).map(enRumeurs ? htmlRumeur : htmlArticle).join("");
   document.getElementById("liste-news").innerHTML = html || '<li class="vide">Aucun article ne correspond à ces filtres.</li>';
   document.getElementById("voir-plus").hidden = liste.length <= nombreAffiche;
+  document.getElementById("avertissement-rumeurs").hidden = !enRumeurs;
+  for (const o of document.querySelectorAll(".onglet")) o.classList.toggle("actif", o.dataset.vue === vue);
   mettreAJourBoutons();
+}
+
+for (const o of document.querySelectorAll(".onglet")) {
+  o.addEventListener("click", function () { vue = o.dataset.vue; nombreAffiche = 60; afficher(); });
 }
 
 
@@ -175,6 +208,8 @@ fetch("data/news.json?t=" + Date.now())
   .then(function (r) { if (!r.ok) throw new Error("code " + r.status); return r.json(); })
   .then(function (donnees) {
     ARTICLES = donnees.articles || [];
+    RUMEURS = donnees.rumeurs || [];
+    document.getElementById("nb-rumeurs").textContent = RUMEURS.length ? "(" + RUMEURS.length + ")" : "";
     if (!donnees.mis_a_jour) {
       document.getElementById("etat-news").textContent = "La première collecte de news est en cours. Revenez dans quelques minutes.";
       return;

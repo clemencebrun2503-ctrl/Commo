@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>News · Commo</title>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -47,10 +47,12 @@
 
       <section class="bloc sources">
         <h2>Sources</h2>
-        <p>Articles collectés automatiquement toutes les heures : flux RSS gratuits (OilPrice, EIA, Rigzone, gCaptain,
-          Hellenic Shipping News, Brownfield, farmdoc, USDA, Connaissance des Énergies, Terre-net…) et
-          <a href="https://www.gdeltproject.org" target="_blank" rel="noopener">GDELT</a>.
-          On garde 7 jours. Le classement par commodité se fait par mots-clés : il peut se tromper.</p>
+        <p>Collecte automatique toutes les heures, sur 7 jours.<br><br>
+          <b>Officiel</b> : EIA, USDA, FAO, AIE, Commission européenne.<br>
+          <b>Presse</b> : Financial Times, BBC, Al Jazeera, Le Monde, Les Échos, et via
+          <a href="https://www.gdeltproject.org" target="_blank" rel="noopener">GDELT</a> seulement Reuters, AP, Bloomberg, WSJ, S&amp;P Global, Argus, Lloyd's List, AFP, Le Figaro…<br>
+          <b>Spécialisé</b> : farmdoc daily (Univ. de l'Illinois), gCaptain.<br><br>
+          Le classement par commodité se fait par mots-clés : il peut se tromper.</p>
       </section>
     </aside>
 
@@ -59,6 +61,13 @@
       <div class="entete-news">
         <h1>News</h1>
         <p class="etat" id="etat-news">Chargement…</p>
+        <div class="onglets">
+          <button class="onglet actif" data-vue="fiables">Sources fiables</button>
+          <button class="onglet" data-vue="rumeurs">Rumeurs <span id="nb-rumeurs"></span></button>
+        </div>
+        <p class="etat avertissement-rumeurs" id="avertissement-rumeurs" hidden>
+          Rumeurs : histoires racontées par au moins deux sites moins sûrs (blogs, agrégateurs, petits médias).
+          Rien n'est vérifié. Quand une source fiable dit la même chose, c'est indiqué en vert.</p>
         <div class="tendances" id="tendances"></div>
       </div>
       <ol class="liste-news" id="liste-news"></ol>
@@ -69,6 +78,6 @@
   <script src="data/commodites.js"></script>
   <script src="data/passages.js"></script>
   <script src="data/geopolitique.js"></script>
-  <script src="js/news.js?v=1"></script>
+  <script src="js/news.js?v=2"></script>
 </body>
 </html>

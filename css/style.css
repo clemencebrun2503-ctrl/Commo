@@ -342,3 +342,20 @@ a { color: var(--accent); }
 @media (max-width: 800px) {
   .zone-news { padding: 16px; }
 }
+
+/* Onglets Sources fiables / Rumeurs */
+.onglets { display: flex; gap: 4px; margin: 14px 0 6px; border-bottom: 1px solid var(--bordure); }
+.onglet {
+  background: none; border: none; color: var(--texte-doux); font: inherit; font-weight: 600;
+  padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.onglet.actif { color: var(--texte); border-bottom-color: var(--accent); }
+.avertissement-rumeurs { color: var(--surveille); max-width: 860px; }
+.type-source { font-size: 0.68rem; padding: 0 6px; border-radius: 3px; font-weight: 600; margin-right: 2px; }
+.type-source.officiel { background: #3fb27f33; color: #6fdca7; }
+.type-source.presse { background: #4aa8ff26; color: #7fc0ff; }
+.type-source.specialise { background: #c77dff26; color: #d6a2ff; }
+.article.rumeur { border-left: 3px dashed var(--surveille); padding-left: 12px; }
+.article.rumeur .titre { color: var(--texte); }
+.confirme { font-size: 0.8rem; color: var(--calme); margin: 4px 0; }
+.non-confirme { font-size: 0.8rem; color: var(--surveille); margin: 4px 0; }
