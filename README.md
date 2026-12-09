@@ -29,7 +29,7 @@ Pas d'installation, pas de « build » : ce sont de simples fichiers.
 
 Tout est gratuit, pour un usage non commercial.
 
-- **Fond de carte** : [CARTO](https://carto.com/attributions), basé sur [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- **Fond de carte** : tuiles « Dark Gray Canvas » d'[Esri](https://www.esri.com), gratuites sans clé (avec attribution).
 - **Météo en direct** : [Open-Meteo](https://open-meteo.com), prévisions 7 jours, sans clé.
 - **Catastrophes en direct** : [GDACS](https://www.gdacs.org) (ONU et Commission européenne) : cyclones, inondations, sécheresses, feux.
 - **Routes maritimes** : tracées avec [searoute-js](https://github.com/johnx25bd/searoute), à partir du réseau maritime d'Eurostat.
@@ -66,6 +66,6 @@ onglet « Console ») : l'erreur indique le fichier et la ligne.
 3. Allez dans **Settings → Pages**. Sous « Build and deployment », choisissez
    **Deploy from a branch**, branche **main**, dossier **/ (root)**, puis **Save**.
 4. Après une ou deux minutes, le site est en ligne à l'adresse
-   `https://VOTRE-NOM.github.io/commo/`.
+   `https://VOTRE-NOM.github.io/Commo/` (attention aux majuscules : c'est le nom exact du dépôt).
 
 Chaque fois que vous modifiez un fichier sur GitHub, le site se met à jour tout seul.

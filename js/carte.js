@@ -22,11 +22,15 @@ const carte = L.map("carte", {
   zoomSnap: 0.5
 });
 
-// Le fond de carte : tuiles sombres gratuites de CARTO (données OpenStreetMap)
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: "abcd",
-  maxZoom: 19
+// Le fond de carte : tuiles sombres gratuites d'Esri (sans clé, usage non commercial)
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+L.tileLayer(ESRI + "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Fond de carte &copy; Esri, HERE, Garmin, &copy; OpenStreetMap",
+  maxZoom: 16
+}).addTo(carte);
+// Les noms des pays et des villes, par-dessus
+L.tileLayer(ESRI + "World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 16
 }).addTo(carte);
 
 
