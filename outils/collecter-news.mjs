@@ -155,13 +155,20 @@ function balise(bloc, nom) {
   return m ? nettoyer(m[1]) : "";
 }
 
+// Lit une page, en abandonnant au bout de 25 secondes
 async function lire(url) {
-  const reponse = await fetch(url, {
-    headers: { "User-Agent": "Commo/1.0 (projet etudiant, non commercial)" },
-    signal: AbortSignal.timeout(20000)
-  });
-  if (!reponse.ok) throw new Error("code " + reponse.status);
-  return reponse.text();
+  const controle = new AbortController();
+  const minuteur = setTimeout(() => controle.abort(), 25000);
+  try {
+    const reponse = await fetch(url, {
+      headers: { "User-Agent": "Commo/1.0 (projet etudiant, non commercial)" },
+      signal: controle.signal
+    });
+    if (!reponse.ok) throw new Error("code " + reponse.status);
+    return await reponse.text();
+  } finally {
+    clearTimeout(minuteur);
+  }
 }
 
 // Lit un flux RSS (ou Atom) et renvoie une liste d'articles
@@ -219,14 +226,17 @@ try {
 
 const nouveaux = [];
 const bilan = [];
+const debut = Date.now();
+// on affiche chaque ligne du bilan tout de suite, pour suivre la collecte
+const noter = (ligne) => { bilan.push(ligne); console.log(`[${Math.round((Date.now() - debut) / 1000)} s] ${ligne}`); };
 
 for (const source of FLUX_RSS) {
   try {
     const articles = await lireRSS(source);
     nouveaux.push(...articles);
-    bilan.push(`RSS ${source.nom} : ${articles.length}`);
+    noter(`RSS ${source.nom} : ${articles.length}`);
   } catch (e) {
-    bilan.push(`RSS ${source.nom} : ÉCHEC (${e.message})`);
+    noter(`RSS ${source.nom} : ÉCHEC (${e.message})`);
   }
 }
 
@@ -234,9 +244,9 @@ for (const source of FLUX_SECONDAIRES) {
   try {
     const articles = (await lireRSS(source)).map((a) => ({ ...a, type: "secondaire" }));
     nouveaux.push(...articles);
-    bilan.push(`Secondaire ${source.nom} : ${articles.length}`);
+    noter(`Secondaire ${source.nom} : ${articles.length}`);
   } catch (e) {
-    bilan.push(`Secondaire ${source.nom} : ÉCHEC (${e.message})`);
+    noter(`Secondaire ${source.nom} : ÉCHEC (${e.message})`);
   }
 }
 
@@ -246,10 +256,10 @@ for (const requete of RECHERCHES_GDELT) {
     try {
       const articles = await lireGDELT(requete);
       nouveaux.push(...articles);
-      bilan.push(`GDELT ${requete.slice(0, 40)}… : ${articles.length}`);
+      noter(`GDELT ${requete.slice(0, 40)}… : ${articles.length}`);
       break;
     } catch (e) {
-      if (essai === 2) bilan.push(`GDELT ${requete.slice(0, 40)}… : ÉCHEC (${e.message})`);
+      if (essai === 2) noter(`GDELT ${requete.slice(0, 40)}… : ÉCHEC (${e.message})`);
       await pause(20000);
     }
   }
